@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <div class="catalog-hero mb-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <p class="text-uppercase text-muted small mb-2">Curated essentials</p>
+        <h1 class="display-6 fw-bold mb-3">Everything you need, styled for any screen size.</h1>
+        <p class="text-muted mb-4">
+          Browse an ever-growing lineup of lifestyle tech, apparel, and travel picks with razor-sharp imagery sized perfectly for desktop and mobile shoppers alike.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="filter-pill active" type="button">All</button>
+          <button class="filter-pill" type="button">Gadgets</button>
+          <button class="filter-pill" type="button">Workspace</button>
+          <button class="filter-pill" type="button">Travel</button>
+          <button class="filter-pill" type="button">Home</button>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        <img src="https://images.unsplash.com/photo-1505740106531-4243f3831c78?auto=format&fit=crop&w=640&q=80" alt="Lifestyle collage" class="img-fluid rounded-4 shadow-sm" />
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <div>
+      <h2 class="h4 mb-1">Latest drops</h2>
+      <p class="text-muted mb-0">{{ products|length }} item{{ '' if products|length == 1 else 's' }} · refreshed weekly</p>
+    </div>
+    {% if current_user.is_authenticated %}
+    <a class="btn btn-outline-primary" href="{{ url_for('shop.cart') }}">View Cart ({{ cart_count }})</a>
+    {% endif %}
+  </div>
+
+  <div class="row g-4">
+    {% if products %}
+      {% for product in products %}
+      <div class="col-sm-6 col-lg-4">
+        <div class="product-card h-100 bg-white">
+          <img src="{{ product.image_url }}" class="product-card-img" alt="{{ product.name }}" />
+          <div class="card-body">
+            <span class="product-chip mb-2">In stock · {{ product.stock }} left</span>
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text text-muted flex-grow-1">{{ product.description[:120] }}...</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div>
+                <div class="text-muted small">Starts at</div>
+                <p class="fw-bold mb-0 fs-5">₹ {{ '%.2f'|format(product.price) }}</p>
+              </div>
+              <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('shop.product_detail', product_id=product.id) }}">Details</a>
+            </div>
+            <form class="mt-3 d-grid" method="POST" action="{{ url_for('shop.add_to_cart', product_id=product.id) }}">
+              {{ csrf_token() }}
+              <button class="btn btn-primary" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <div class="alert alert-info">Products will appear here once added.</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

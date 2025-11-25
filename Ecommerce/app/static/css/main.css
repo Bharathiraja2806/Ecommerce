@@ -1,0 +1,166 @@
+:root {
+  --brand-primary: #2563eb;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+.hero {
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+
+.product-card-img,
+.product-hero-img,
+.cart-item-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.cart-item-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 0.5rem;
+}
+
+.media-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 65%;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.media-tile span {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.media-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.3);
+}
+
+.gallery-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-stack .gallery-card {
+  padding-top: 70%;
+  border-radius: 1rem;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-stack .gallery-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.gallery-stack .gallery-card:hover::after {
+  opacity: 1;
+}
+
+.catalog-hero {
+  background: linear-gradient(120deg, #eef2ff, #dbeafe);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.catalog-hero img {
+  max-width: 220px;
+}
+
+.filter-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #1f2937;
+  padding: 0.35rem 1rem;
+  font-size: 0.9rem;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.product-card {
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.5rem 2.5rem -1.5rem rgba(15, 23, 42, 0.35);
+}
+
+.product-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-chip {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.invoice-screen-only {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media print {
+  nav,
+  footer,
+  .invoice-screen-only {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .card {
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .product-card-img,
+  .product-hero-img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .media-tile {
+    padding-top: 80%;
+  }
+}
+

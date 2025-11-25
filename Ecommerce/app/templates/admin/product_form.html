@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <div class="mb-4">
+    <a href="{{ url_for('admin.dashboard') }}" class="text-decoration-none">&larr; Back to products</a>
+    <h1 class="mt-2">{{ heading }}</h1>
+  </div>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="row g-4">
+      <div class="col-md-8">
+        <div class="mb-3">
+          {{ form.name.label(class="form-label") }}
+          {{ form.name(class="form-control") }}
+          {% for error in form.name.errors %}
+          <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="mb-3">
+          {{ form.description.label(class="form-label") }}
+          {{ form.description(class="form-control", rows=5) }}
+          {% for error in form.description.errors %}
+          <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.price.label(class="form-label") }}
+              {{ form.price(class="form-control") }}
+              {% for error in form.price.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.stock.label(class="form-label") }}
+              {{ form.stock(class="form-control") }}
+              {% for error in form.stock.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          {{ form.image_url.label(class="form-label") }}
+          {{ form.image_url(class="form-control") }}
+          {% for error in form.image_url.errors %}
+          <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="form-check form-switch mb-4">
+          {{ form.is_active(class="form-check-input") }}
+          {{ form.is_active.label(class="form-check-label ms-2") }}
+        </div>
+        <div class="d-flex gap-3">
+          {{ form.submit(class="btn btn-primary px-4") }}
+          <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        {% if product %}
+        <div class="card">
+          <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}" />
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text text-muted">{{ product.description[:120] }}...</p>
+            <span class="badge bg-light text-dark">Preview</span>
+          </div>
+        </div>
+        {% else %}
+        <div class="border rounded p-3 h-100 d-flex align-items-center justify-content-center text-muted">
+          Image preview appears after saving.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

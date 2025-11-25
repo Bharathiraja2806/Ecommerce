@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Shopping Cart</h1>
+  {% if cart_items %}
+  <div class="table-responsive mb-4">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col" class="text-center">Quantity</th>
+          <th scope="col" class="text-end">Price</th>
+          <th scope="col" class="text-end">Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart_items %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="cart-item-thumb me-3">
+              <div>
+                <a href="{{ url_for('shop.product_detail', product_id=item.product.id) }}" class="fw-semibold text-decoration-none">{{ item.product.name }}</a>
+                <div class="text-muted small">{{ item.product.description[:60] }}...</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center" style="width: 140px;">
+            <form method="POST" action="{{ url_for('shop.update_cart_item', item_id=item.id) }}" class="d-flex gap-2 justify-content-center">
+              {{ csrf_token() }}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="form-control form-control-sm text-center" />
+              <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+            </form>
+          </td>
+          <td class="text-end">₹ {{ '%.2f'|format(item.product.price) }}</td>
+          <td class="text-end">₹ {{ '%.2f'|format(item.product.price * item.quantity) }}</td>
+          <td class="text-end">
+            <form method="POST" action="{{ url_for('shop.remove_cart_item', item_id=item.id) }}">
+              {{ csrf_token() }}
+              <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="row">
+    <div class="col-md-5 ms-auto">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-3">
+            <span class="fw-semibold">Total</span>
+            <span class="fw-bold">₹ {{ '%.2f'|format(cart_total) }}</span>
+          </div>
+          <a href="{{ url_for('shop.checkout') }}" class="btn btn-primary w-100 btn-lg">Proceed to Checkout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-info">
+    Your cart is empty. <a href="{{ url_for('shop.catalog') }}">Browse products</a>.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+

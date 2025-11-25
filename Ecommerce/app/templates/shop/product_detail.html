@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <div class="row g-5">
+    <div class="col-md-6">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-hero-img shadow-sm w-100" />
+      <div class="gallery-stack mt-3">
+        <div class="gallery-card" style="background-image: url('{{ product.image_url }}');"></div>
+        <div class="gallery-card" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="gallery-card" style="background-image: url('https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=600&q=80');"></div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h1>{{ product.name }}</h1>
+      <p class="lead text-muted">₹ {{ '%.2f'|format(product.price) }}</p>
+      <p>{{ product.description }}</p>
+      <form method="POST" action="{{ url_for('shop.add_to_cart', product_id=product.id) }}">
+        {{ csrf_token() }}
+        <button class="btn btn-primary btn-lg" type="submit">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

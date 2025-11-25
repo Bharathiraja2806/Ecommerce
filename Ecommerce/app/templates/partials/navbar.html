@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{ url_for('shop.home') }}">E-Shop</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navMenu"
+      aria-controls="navMenu"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('shop.home') }}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('shop.catalog') }}">Catalog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('shop.cart') }}">
+            Cart
+            {% if cart_count %}
+            <span class="badge bg-primary ms-1">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+        {% if current_user.is_authenticated and current_user.is_admin %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin</a>
+        </li>
+        {% endif %}
+      </ul>
+      <div class="d-flex gap-2">
+        {% if current_user.is_authenticated %}
+        <span class="navbar-text me-2">Hi, {{ current_user.name.split(' ')[0] }}</span>
+        <a class="btn btn-outline-secondary" href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+        <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Login</a>
+        <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
